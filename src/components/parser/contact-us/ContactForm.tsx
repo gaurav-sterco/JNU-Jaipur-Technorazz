@@ -1,79 +1,52 @@
 "use client"
 
 import { submitContactForm } from "@/actions/submitContactForm";
-import { useActionState, useRef, useState } from "react"
-import ReCAPTCHA from "react-google-recaptcha";
+import { useActionState } from "react"
 
-const initialState = {success:false, message:"", errors:{
-    name:'',
-    email:'',
-    phone:'',
-    captcha:'',
-} };
+const initialState: {
+    success: boolean
+    message: string
+    errors?: Record<string, string[]>
+} = { success: false, message: "" };
 
 export default function ContactForm() {
     const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
-    const recaptchaRef = useRef<ReCAPTCHA>(null);
-    const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-    const [captchaClientError, setCaptchaClientError] = useState("");
-
-    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-        if (!captchaToken) {
-            e.preventDefault();
-            setCaptchaClientError("Please complete the captcha");
-        } else {
-            setCaptchaClientError("");
-        }
-    }
 
     return (
-        <form action={formAction} onSubmit={handleSubmit}>
+        <form action={formAction}>
             <h3>Submit Your Request</h3>
+            {/* {state.message && (
+                <p className="field_error" role="alert">
+                    {state.message}
+                </p>
+            )} */}
 
             <div className="form-group">
-                <input type="text" name="name" placeholder="Name" />
-                {state.errors?.name && <span className="field_error">{state.errors.name[0]}</span>}
-            </div>
-
-            <div className="form-group">
-                <input type="email" name="email" placeholder="Email Address" />
-                {state.errors?.email && <span className="field_error">{state.errors.email[0]}</span>}
-            </div>
-            
-            <div className="form-group">
-                <input type="text" name="phone" placeholder="Telephone Number" />
-                {state.errors?.phone && <span className="field_error">{state.errors.phone[0]}</span>}
-            </div>
-            
-            <div className="form-group">
-                <input type="text" name="course" placeholder="Course Interested in" />
-            </div>
-            
-            <div className="form-group">
-                <textarea name="query" rows={3} placeholder="How can we help?" />
+                <input type="text" name="name" placeholder="Name*" aria-label="Name" />
+                {state.errors?.name?.[0] && <span className="field_error">{state.errors.name[0]}</span>}
             </div>
 
             <div className="form-group">
-                <div className="recaptcha_wrapper">
-                    <ReCAPTCHA
-                        ref={recaptchaRef}
-                        sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
-                        onChange={(token) => {
-                            setCaptchaToken(token);
-                            if (token) setCaptchaClientError("");
-                        }}
-                        onExpired={() => setCaptchaToken(null)}
-                    />
-                </div>
-                <input type="hidden" name="captchaToken" value={captchaToken ?? ""} />
-                {(captchaClientError || (!captchaToken && state.errors?.captcha)) && (
-                    <span className="field_error">
-                        {captchaClientError || state.errors?.captcha?.[0]}
-                    </span>
-                )}
+                <input type="email" name="email" placeholder="Email Address*" aria-label="Email Address" />
+                {state.errors?.email?.[0] && <span className="field_error">{state.errors.email[0]}</span>}
             </div>
             
-            <button type="submit" disabled={isPending}>
+            <div className="form-group">
+                <input type="text" name="phone" placeholder="Telephone Number*" aria-label="Telephone Number" />
+                {state.errors?.phone?.[0] && <span className="field_error">{state.errors.phone[0]}</span>}
+            </div>
+            
+            <div className="form-group">
+                <input type="text" name="course" placeholder="Course Interested in" aria-label="Course Interested in" />
+                {state.errors?.course?.[0] && <span className="field_error">{state.errors.course[0]}</span>}
+            </div>
+            
+            <div className="form-group">
+                <textarea name="query" rows={3} placeholder="How can we help?" aria-label="How can we help?" />
+                {state.errors?.message?.[0] && <span className="field_error">{state.errors.message[0]}</span>}
+            </div>
+
+            <button type="submit" disabled={isPending} aria-busy={isPending}>
                 {isPending ? "Submitting..." : "Submit"}
             </button>
         </form>

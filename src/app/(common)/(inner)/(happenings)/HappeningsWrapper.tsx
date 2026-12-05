@@ -6,7 +6,7 @@ export default function HappeningsWrapper({
   filters,
 }: {
   children: React.ReactNode;
-  filters: React.ReactNode;
+  filters?: React.ReactNode;
 }) {
   const pathname = usePathname();
   const segments = pathname.split("/").filter(Boolean);

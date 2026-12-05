@@ -190,6 +190,7 @@ ul.social_media_link li a:hover { transform: rotate(360deg); }
 .custom_lists > li::before { content: ""; position: absolute; width: 0.8rem; height: 0.8rem; background-color: var(--color-f9); left: -2rem; top: 0.8rem; border-radius: 50%; -webkit-border-radius: 50%; -moz-border-radius: 50%; -ms-border-radius: 50%; -o-border-radius: 50%; }
 .custom_slider_btn { padding: 0.7rem 1rem; }
 .field_error { color:red; font:var(--font-12) }
+.contact_form_wrap .field_error { color:#fff; }
 /* error page css */
 .error_page { padding:10rem 0; height:calc(100vh - 38.3rem); display:flex; align-items: center; justify-content: center; }
 .error_page .error_state { text-align: center; }

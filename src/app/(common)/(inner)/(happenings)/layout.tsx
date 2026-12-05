@@ -1,17 +1,15 @@
 import apiFetch from "@/lib/api";
 import { getSlug } from "@/lib/getSlug";
-import NotFound from "@/app/not-found";
 import NewsFilter from "../../../events/NewsFilter";
 import HappeningsWrapper from "./HappeningsWrapper";
 import './happenings.css'
+import { notFound } from "next/navigation";
 
 export default async function HappeningPageLayout({ children }: { children: React.ReactNode }) {
     const slug = await getSlug(0);
     const { data, error } = await apiFetch(`cms/${slug}`);
 
-    if (error || !data.status) {
-        return <NotFound />;
-    }
+    if (error || !data.status) notFound();
 
     const [{ data: schoolData, error: schoolError }, { data: departmentData, error: departmentError }] = await Promise.all([apiFetch(`schools`), apiFetch(`departments`)]);
 
