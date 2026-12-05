@@ -7,6 +7,7 @@ import NoData from "@/components/ui/NoData";
 import "@/components/header/InnerHead/innerHead.css";
 import Header from "@/components/header/Header";
 import MainWrapper from "@/components/MainWrapper";
+import '@/styles/inner.css'
 
 interface SearchParams {
   search?: string;
@@ -43,15 +44,6 @@ export default async function NewsDetailPage({
 
   return (
     <>
-      {/* {schoolSlug ? (
-        <SchoolHeader
-          parentSlug="school"
-          slug={schoolSlug}
-          customClass="school_header school_inner_header"
-        />
-      ) : (
-        <Header />
-      )} */}
       <MainWrapper>
         <main className="site_main">
           <section className="inner_head">

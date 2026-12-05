@@ -66,10 +66,10 @@ export default async function Header() {
             <HeaderLogo />
 
             <ul className="site_nav">
-              <li><Link href="about-us">About Us</Link></li>
-              <li><Link href="events">Events</Link></li>
-              <li><Link href="gallery">Gallery</Link></li>
-              <li><Link href="contact-us">Contact Us</Link></li>
+              <li><Link href="/about-us">About Us</Link></li>
+              <li><Link href="/events">Events</Link></li>
+              <li><Link href="/gallery">Gallery</Link></li>
+              <li><Link href="/contact-us">Contact Us</Link></li>
             </ul>
           </div>
         </HeaderScroll>

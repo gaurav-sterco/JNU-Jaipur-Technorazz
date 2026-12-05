@@ -11,11 +11,10 @@ interface Option {
 interface NewsFilterProps {
     type?: string;
     routeTypeFilter?: boolean;
-    schools?: Option[];
     departments?: Option[];
 }
 
-export default function NewsFilter({ type, routeTypeFilter = false, schools }:NewsFilterProps) {
+export default function NewsFilter({ type, routeTypeFilter = false }:NewsFilterProps) {
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
@@ -23,15 +22,7 @@ export default function NewsFilter({ type, routeTypeFilter = false, schools }:Ne
     const updateType = (value:string)=>{
         const params = new URLSearchParams(searchParams.toString());
         params.delete('page');
-        if (!routeTypeFilter) {
-            if (value) params.set('school', value);
-            else params.delete('school');
-            const query = params.toString();
-            router.push(`${pathname}${query ? `?${query}` : ''}`);
-            return;
-        }
-
-        params.delete('school');
+        
         const eventsPath = pathname.split('/type/')[0] || '/events';
         const nextPath = value ? `${eventsPath}/type/${encodeURIComponent(value)}` : eventsPath;
         const query = params.toString();
@@ -40,8 +31,7 @@ export default function NewsFilter({ type, routeTypeFilter = false, schools }:Ne
 
     return (
         <div className="faculty_filter">
-            {(routeTypeFilter || schools?.length) && (
-                <div className="filter_Bx">
+            <div className="filter_Bx">
                     <div className="custom_select">
                         <select className="form-select" aria-label="Filter by type" value={routeTypeFilter ? type ?? '' : searchParams.get('school') ?? ''} onChange={(e)=>updateType(e.target.value)}>
                             <option value="">Filter by Type</option>
@@ -51,7 +41,6 @@ export default function NewsFilter({ type, routeTypeFilter = false, schools }:Ne
                         </select>
                     </div>
                 </div>
-            )}
 
         </div>
     )
