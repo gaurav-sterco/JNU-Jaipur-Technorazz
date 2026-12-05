@@ -8,9 +8,8 @@
 .jnu_title_header blockquote { font: var(--font-21); color: var(--color-23); margin-bottom: 0; font-weight: 300; line-height: 1.6; }
 .lbry_ovrvw_grid { grid-template-columns: repeat(2, 1fr); gap: 2.4rem; margin-top: 5.6rem; display: grid; }
 .lbry_ovrw_left, .lbry_ovrw_rght { flex-direction: column; gap: 2rem; display: flex; }
-.collabo_foundation { grid-template-columns: repeat(2, 1fr); align-items: center; gap: 2.5rem; padding-block: 12rem; display: grid; }
-.collabo_foundation_right { max-width: 67rem; padding-inline: 11.2rem 0; }
-.collabo_foundation_right p{ font-weight: 300;}
+.collabo_foundation {  padding-block: 5rem 12rem; }
+.collabo_foundation p{ font-weight: 300;}
 .collabo_header .font21 { color: var(--color-cf); margin-bottom: 3rem; font-weight: 500; }
 .collabo_header .custom_lists { margin-block: 4.1rem 4.5rem; }
 .collabo_header .custom_lists li{font-weight: 300; }
@@ -117,11 +116,18 @@
 .related_news_sec { padding-left: 7.25rem; } 
 .related_news_sec h2 { font: var(--font-21); font-weight: 500; color: var(--color-cf); padding-bottom: 2rem; } 
 .related_news_box p { font: var(--font-14); line-height: 2.1rem; font-weight: 300; padding-top: 1.3rem; } 
-.related_news_box { margin-bottom: 5.4rem; } 
+.related_news_box { margin-bottom: 5.4rem; position:relative;} 
 .related_news_box:last-child { margin-bottom: 0; } 
 .related_image { position: relative; } 
 .related_date { position: absolute; bottom: 0; background-color: var(--color-36); padding-inline: 0.6rem; padding-block:0.5rem ; } 
 .related_date p { color: var(--color-white); margin-bottom: 0; padding-top: 0; }
+.extra_content { margin: 6rem 0 0; }
+.details_data h4 { margin-top: 5rem; margin-bottom: 2rem; }
+.extra_content ul li { margin: 0 0 2rem; padding: 0 0 0 3rem;  position: relative;font: var(--font-16); font-weight: 300;}
+.extra_content ul li:before { content: ""; background-color: var(--color-cf); border-radius: 50%; width: 6px; height: 6px; position: absolute; top: 7px; left: 0; }
+.extra_content ul { margin: 3rem 0 0; padding: 0; }
+.details_data h5 { margin-top: 5rem; margin-bottom: 2rem; }
+.details_data h3 { margin-top: 5rem; margin-bottom: 2rem; }
 
 /* News Event Detail End Here */
 
