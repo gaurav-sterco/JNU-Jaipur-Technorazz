@@ -33,7 +33,7 @@ export default async function NewsDetailPage({
 }: NewsDetailPageProps) {
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;
-  const { data, error } = await apiFetch(`news-events/${slug}`);
+  const { data, error } = await apiFetch(`technorazz-news-events/${slug}`);
   if (error || !data?.status) notFound();
 
   const cmsData = data?.newsAndEvent?.cms ?? [];

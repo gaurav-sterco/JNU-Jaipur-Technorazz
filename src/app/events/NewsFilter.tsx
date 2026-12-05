@@ -3,44 +3,47 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 interface Option {
-    id: string | number
+    id: string | number;
     name: string;
-    slug:string;
+    slug: string;
 }
 
 interface NewsFilterProps {
-    schools?: Option[]
-    departments?: Option[]
+    type?: string;
+    routeTypeFilter?: boolean;
+    schools?: Option[];
+    departments?: Option[];
 }
 
-const getLastNYears = (n:number)=>{
-    const currentYear = new Date().getFullYear();
-    return Array.from({length:n}, (_, i)=>currentYear - i)
-}
-
-export default function NewsFilter({schools = [], departments=[]}:NewsFilterProps) {
+export default function NewsFilter({ type, routeTypeFilter = false, schools }:NewsFilterProps) {
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
-    const years = getLastNYears(10)
 
-    const updateParams = (key:string, value:string)=>{
+    const updateType = (value:string)=>{
         const params = new URLSearchParams(searchParams.toString());
-        if(value){
-            params.set(key, value)
-        }else{
-            params.delete(key)
+        params.delete('page');
+        if (!routeTypeFilter) {
+            if (value) params.set('school', value);
+            else params.delete('school');
+            const query = params.toString();
+            router.push(`${pathname}${query ? `?${query}` : ''}`);
+            return;
         }
-        params.delete('page')
-        router.push(`${pathname}?${params.toString()}`)
+
+        params.delete('school');
+        const eventsPath = pathname.split('/type/')[0] || '/events';
+        const nextPath = value ? `${eventsPath}/type/${encodeURIComponent(value)}` : eventsPath;
+        const query = params.toString();
+        router.push(`${nextPath}${query ? `?${query}` : ''}`);
     }
 
     return (
         <div className="faculty_filter">
-            {schools?.length > 0 && (
+            {(routeTypeFilter || schools?.length) && (
                 <div className="filter_Bx">
                     <div className="custom_select">
-                        <select className="form-select" aria-label="Default select example" value={searchParams.get('school') ?? ''} onChange={(e)=>updateParams('school', e.target.value)}>
+                        <select className="form-select" aria-label="Filter by type" value={routeTypeFilter ? type ?? '' : searchParams.get('school') ?? ''} onChange={(e)=>updateType(e.target.value)}>
                             <option value="">Filter by Type</option>
                             <option value="cultural">Cultural</option>
                             <option value="online">Online</option>
@@ -50,30 +53,6 @@ export default function NewsFilter({schools = [], departments=[]}:NewsFilterProp
                 </div>
             )}
 
-            {/* {departments?.length > 0 && (
-                <div className="filter_Bx">
-                    <div className="custom_select">
-                        <select className="form-select" aria-label="Default select example" value={searchParams.get('department') ?? ''} onChange={(e)=>updateParams('department', e.target.value)}>
-                            <option value="">Filter by Department</option>
-                            {departments?.map((item)=>(
-                                <option key={item.id} value={item.id}>{item.name}</option>
-                            ))}
-                        </select>
-                    </div>
-                </div>
-            )}
-            
-            
-            <div className="filter_Bx">
-                <div className="custom_select">
-                    <select className="form-select" aria-label="Default select example" value={searchParams.get('date') ?? ''} onChange={(e)=>updateParams('date', e.target.value)}>
-                        <option value="">Filter by Year</option>
-                        {years.map((y) => (
-                            <option key={y} value={y}>{y}</option>
-                        ))}
-                    </select>
-                </div>
-            </div> */}
         </div>
     )
 }

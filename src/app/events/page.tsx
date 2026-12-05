@@ -41,39 +41,37 @@ interface NewsResponseInterface {
 
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+  params?: Promise<{ type?: string }>;
 }
 
-export default async function NewsEventsPage({ searchParams }: PageProps) {
-  const params = await searchParams;
-
-  const { data: cmsData, error: cmsError } = await apiFetch(`cms/news-events`);
+export default async function NewsEventsPage({ searchParams, params }: PageProps) {
+  const { error: cmsError } = await apiFetch(`cms/news-events`);
 
   if (cmsError) notFound();
 
-  const school = typeof params.school === "string" ? params.school : undefined;
+  const routeParams = params ? await params : {};
+  const search = await searchParams;
+  const type = typeof routeParams.type === "string" ? routeParams.type : undefined;
+  const school = typeof search.school === "string" ? search.school : undefined;
   const department =
-    typeof params.department === "string" ? params.department : undefined;
-  const date = typeof params.date === "string" ? params.date : undefined;
+    typeof search.department === "string" ? search.department : undefined;
+  const date = typeof search.date === "string" ? search.date : undefined;
 
   const query = new URLSearchParams();
+  if (type) query.set("type", type);
   if (school) query.set("school", school);
   if (department) query.set("department", department);
   if (date) query.set("date", date);
 
   const { data, error } = await apiFetch(
-    `news-events${query.toString() ? `?${query.toString()}` : ""}`,
+    `technorazz-news-events${query.toString() ? `?${query.toString()}` : ""}`,
   );
 
   if (error) {
     throw new Error("Failed to load news and events");
   }
 
-  const [
-    { data: schoolData, error: schoolError },
-    { data: departmentData, error: departmentError },
-  ] = await Promise.all([apiFetch(`schools`), apiFetch(`departments`)]);
-
-  const slug = await getSlug();
+  const slug = await getSlug(0);
   const newsAndEvents = (data as NewsResponseInterface)?.newsAndEvents;
   const featuredNews =
     (data as NewsResponseInterface)?.featuredNewsAndEvents ?? [];
@@ -90,10 +88,7 @@ export default async function NewsEventsPage({ searchParams }: PageProps) {
 
         <HappeningsWrapper
           filters={
-            <NewsFilter
-              schools={schoolData?.data ?? []}
-              departments={departmentData?.data ?? []}
-            />
+            <NewsFilter type={type} routeTypeFilter />
           }
         >
           {featuredNews.length > 0 && (
@@ -111,10 +106,10 @@ export default async function NewsEventsPage({ searchParams }: PageProps) {
             </div>
           ) : (
             <NewsList
-              key={`${school ?? ""}-${department ?? ""}-${date ?? ""}`}
+              key={`${type ?? ""}-${school ?? ""}-${department ?? ""}-${date ?? ""}`}
               initialData={newsAndEvents?.data ?? []}
               slug={slug}
-              filters={{ school, department, date }}
+              filters={{ type, school, department, date }}
               hasMoreInitially={hasNextPage(newsAndEvents)}
             />
           )}

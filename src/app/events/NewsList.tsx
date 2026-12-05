@@ -18,7 +18,7 @@ interface NewsListProps {
     initialData: DataInterface[]
     hasMoreInitially: boolean
     slug: string
-    filters: { school?: string; department?: string; date?: string }
+    filters: { type?: string; school?: string; department?: string; date?: string }
 }
 
 export default function NewsList({ initialData, hasMoreInitially, slug, filters }: NewsListProps) {
