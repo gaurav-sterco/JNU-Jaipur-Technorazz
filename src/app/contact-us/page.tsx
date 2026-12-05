@@ -1,5 +1,6 @@
 
 import InnerHead from "@/components/header/InnerHead/InnerHead";
+import ContactForm from "@/components/parser/contact-us/ContactForm";
 
 import '@/styles/inner.css'
 import '@/styles/home.css'
@@ -49,22 +50,7 @@ export default async function NewsEventsPage() {
                 </div>
               </div>
               <div className="contact_form_wrap">
-                <form>
-                  <h3>Submit Your Request</h3>
-                  <input type="text" placeholder="Name" />
-                  <input type="email" placeholder="Email Address" />
-                  <input type="text" placeholder="Telephone Number" />
-                  <input type="text" placeholder="Course Interested in" />
-                  <textarea rows={3} placeholder="How can we help?"></textarea>
-                  <div className="not_robo">
-                    <figure>
-                      <img src="images/robo.svg" alt="" />
-                    </figure>
-                  </div>
-                  <button type="submit">
-                    Submit
-                  </button>
-                </form>
+                <ContactForm />
               </div>
 
             </div>

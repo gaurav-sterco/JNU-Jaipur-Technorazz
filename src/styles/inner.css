@@ -61,10 +61,11 @@
 .contact_center .contact_info_box:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 .contact_form_wrap form { background:var(--color-cf); padding:3rem; border-bottom: 0.3rem solid var(--color-f9); }
 .contact_form_wrap h3 { color:#fff; font: var(--font-24); margin-bottom:5rem; font-weight:300; }
+.contact_form_wrap .form-group{margin-bottom: 1.12rem; }
 .contact_form_wrap input::placeholder { color: #fff; font-weight: 300; }
 .contact_form_wrap textarea::placeholder { color: #fff; }
 .contact_form_wrap input,
-.contact_form_wrap textarea { width:100%; background:transparent; border:none; border-bottom:1px solid rgba(255,255,255,.18); color:#fff; padding-bottom:1.4rem; margin-bottom: 1.12rem; }
+.contact_form_wrap textarea { width:100%; background:transparent; border:none; border-bottom:1px solid rgba(255,255,255,.18); color:#fff; padding-bottom:1.4rem; }
 .contact_form_wrap textarea { resize: none; border: 1px solid rgba(255,255,255,.18); padding-left: 1.5rem; padding-top: 1rem; margin-bottom: 0.7rem; }
 .contact_form_wrap button { margin-top: 4.5rem; width: 12.2rem; height: 4.3rem; font: var(--font-18); border: 1px solid var(--color-ff); cursor: pointer; background: linear-gradient(to right, var(--color-cf) 50%, var(--color-ff) 50%); background-size: 200% 100%; background-position: right bottom; transition: .35s; color:#000; }
 .contact_form_wrap button:hover { background-position: left bottom; color:#fff; border: 1px solid #fff; }
@@ -128,3 +129,6 @@
 
 /* Gallery page */
 .gallery_grid{ display: grid; grid-template-columns:repeat(3, 1fr); gap: 2.5rem;}
+.gallery_pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 7.2rem; }
+.gallery_pagination a { min-width: 3.8rem; padding: 1rem 1.2rem; border: 1px solid var(--color-cf); color: var(--color-cf); text-align: center; }
+.gallery_pagination a[aria-current="page"] { background: var(--color-cf); color: var(--color-white); }

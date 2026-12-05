@@ -2,58 +2,47 @@ import NoData from "@/components/ui/NoData";
 import apiFetch from "@/lib/api";
 import GalleryGrid from "./GalleryGrid";
 import InnerHead from "@/components/header/InnerHead/InnerHead";
+import Link from "next/link";
 import "@/styles/inner.css";
 import "@/styles/home.css";
 import HappeningsWrapper from "../(common)/(inner)/(happenings)/HappeningsWrapper";
-import NewsFilter from "../events/NewsFilter";
 
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 interface GalleryDataInterface {
-  title: string;
-  thumbnail: string;
-  date: string;
+  image: string;
   slug: string;
   id: number;
-  mapping_items?: {
-    images?: { image: string }[];
-  };
 }
 
 interface GalleryResponseInterface {
-  gallery: {
+  status: boolean;
+  data: {
     data: GalleryDataInterface[];
-    next_page_url: string | null;
+    current_page: number;
+    last_page: number;
   };
 }
 
-export default async function NewsEventsPage({ searchParams }: PageProps) {
+export default async function GalleryPage({ searchParams }: PageProps) {
   const params = await searchParams;
+  const requestedPage = typeof params.page === "string" ? Number(params.page) : 1;
+  const page =
+    Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
 
-  const school = typeof params.school === "string" ? params.school : undefined;
-  const department =
-    typeof params.department === "string" ? params.department : undefined;
-  const date = typeof params.date === "string" ? params.date : undefined;
-
-  const query = new URLSearchParams();
-  if (school) query.set("school", school);
-  if (department) query.set("department", department);
-  if (date) query.set("date", date);
-
-  const { data, error } = await apiFetch(
-    `gallery${query.toString() ? `?${query.toString()}` : ""}`,
-  );
+  const { data, error } = await apiFetch(`technorazz-gallery?page=${page}`);
 
   if (error) {
     throw new Error("Failed to load Galleries");
   }
 
-  const galleryData = (data as GalleryResponseInterface)?.gallery ?? {
-    data: [],
-    next_page_url: null,
-  };
+  const galleryResponse = data as GalleryResponseInterface | null;
+  const galleryPage = galleryResponse?.data;
+  const galleryData = galleryPage?.data ?? [];
+  const currentPage = galleryPage?.current_page ?? page;
+  const lastPage = galleryPage?.last_page ?? 1;
 
   const headData = {
     tab_title: "Gallery",
@@ -64,13 +53,36 @@ export default async function NewsEventsPage({ searchParams }: PageProps) {
       <InnerHead headData={headData} />
 
       <HappeningsWrapper>
-        {galleryData?.data?.length === 0 && <NoData />}
-        {galleryData?.data?.length > 0 && (
-          <GalleryGrid
-            galleryData={galleryData.data}
-            filters={{ school, department, date }}
-            hasMoreInitially={Boolean(galleryData?.next_page_url)}
-          />
+        {galleryData.length === 0 ? (
+          <NoData />
+        ) : (
+          <GalleryGrid key={currentPage} galleryData={galleryData} />
+        )}
+
+        {lastPage > 1 && (
+          <nav className="gallery_pagination" aria-label="Gallery pages">
+            {currentPage > 1 && (
+              <Link href={`/gallery?page=${currentPage - 1}`} rel="prev">
+                Previous
+              </Link>
+            )}
+            {Array.from({ length: lastPage }, (_, index) => index + 1).map(
+              (pageNumber) => (
+                <Link
+                  key={pageNumber}
+                  href={`/gallery?page=${pageNumber}`}
+                  aria-current={pageNumber === currentPage ? "page" : undefined}
+                >
+                  {pageNumber}
+                </Link>
+              ),
+            )}
+            {currentPage < lastPage && (
+              <Link href={`/gallery?page=${currentPage + 1}`} rel="next">
+                Next
+              </Link>
+            )}
+          </nav>
         )}
       </HappeningsWrapper>
     </main>

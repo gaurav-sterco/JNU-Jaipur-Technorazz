@@ -1,163 +1,122 @@
 "use client"
-import { useState, useRef, useTransition } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import type { Swiper as SwiperType } from "swiper";
-import { loadMoreGallery } from "@/actions/loadMoreGallery";
-import "swiper/css";
-import "swiper/css/navigation";
-
-const formatDate = (date: string) => {
-    const d = new Date(date);
-    const day = String(d.getDate()).padStart(2, "0");
-    const month = d.toLocaleString("en-US", { month: "short" });
-    const year = d.getFullYear();
-    return `${day}.${month}.${year}`;
-};
+import "./gallery-popup.css";
 
 interface DataInterface {
-    date: string
     id: number
-    slug: string;
-    thumbnail: string;
-    title: string;
-    mapping_items?: {
-        images?: { image: string }[];
-    };
+    image: string;
 }
 
 interface GalleryListProps {
     galleryData: DataInterface[]
-    hasMoreInitially: boolean
-    filters: { school?: string; department?: string; date?: string }
 }
 
-export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: GalleryListProps) {
-    const [updatedData, setUpdatedData] = useState(galleryData)
-    const [page, setPage] = useState(1)
-    const [isOpen, setIsOpen] = useState(false);
-    const [hasMore, setHasMore] = useState(hasMoreInitially)
-    const [activeIndex, setActiveIndex] = useState(0);
-    const [activeImageIndex, setActiveImageIndex] = useState(0);
-    const swiperRef = useRef<SwiperType | null>(null);
-    const [isPending, startTransition] = useTransition();
+export default function GalleryGrid({ galleryData }: GalleryListProps) {
+    const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-    const handleLoadMore = () => {
-        startTransition(async () => {
-            const nextPage = page + 1;
-            const result = await loadMoreGallery({ page: nextPage, ...filters })
+    const closePopup = useCallback(() => setActiveIndex(null), []);
+    const showPrevious = useCallback(() => {
+        setActiveIndex((index) =>
+            index === null ? null : (index - 1 + galleryData.length) % galleryData.length
+        );
+    }, [galleryData.length]);
+    const showNext = useCallback(() => {
+        setActiveIndex((index) =>
+            index === null ? null : (index + 1) % galleryData.length
+        );
+    }, [galleryData.length]);
 
-            setUpdatedData((prev) => [...prev, ...result.data])
-            setHasMore(result.hasMore)
-            setPage(nextPage)
-        })
-    }
+    useEffect(() => {
+        if (activeIndex === null) return;
 
-    const openModal = (index: number) => {
-        setActiveIndex(index);
-        setActiveImageIndex(0);
-        setIsOpen(true);
-    };
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
 
-    const closeModal = () => setIsOpen(false);
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") closePopup();
+            if (event.key === "ArrowLeft" && galleryData.length > 1) showPrevious();
+            if (event.key === "ArrowRight" && galleryData.length > 1) showNext();
+        };
 
-    const activeItem = updatedData[activeIndex];
-    const activeImages = activeItem?.mapping_items?.images
-        ?.map(({ image }) => image)
-        .filter(Boolean) ?? [];
-    const thumbnail = activeItem?.thumbnail || `/images/placeholders/hapennig_gallery_placeholder.webp`;
-    const slides = [thumbnail, ...activeImages.filter((image) => image !== thumbnail)];
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [activeIndex, closePopup, galleryData.length, showNext, showPrevious]);
 
     return (
         <>
             <div className="gallery_grid">
-                {updatedData.map((item, index) => (
-                    <div
+                {galleryData.map((item, index) => (
+                    <a
                         key={item.id}
-                        className="gallery_boxx cursor-pointer"
-                        onClick={() => openModal(index)}
+                        className="gallery_boxx"
+                        href={item.image}
+                        aria-label={`Open gallery image ${index + 1}`}
+                        onClick={(event) => {
+                            event.preventDefault();
+                            setActiveIndex(index);
+                        }}
                     >
                         <Image
-                            src={item?.thumbnail ? item.thumbnail : `/images/placeholders/hapennig_gallery_placeholder.webp`}
-                            alt={item.title}
+                            src={item.image}
+                            alt="Gallery image"
                             width={760}
                             height={600}
                             loading="lazy"
                         />
-                        {/* <div className="gallery_overlay">
-                            {item?.date && <span>{formatDate(item.date)}</span>}
-                            {item.title && <h4 dangerouslySetInnerHTML={{ __html: item.title }} />}
-                        </div> */}
-                    </div>
+                    </a>
                 ))}
             </div>
 
-            {hasMore && (
-                <div className="load_more_btn">
-                    <button className="load_btn" onClick={handleLoadMore} disabled={isPending}>
-                        {isPending ? 'Loading...' : 'Load More'}
-                        <span>
-                            <img src="/images/icons/nav-arrow-next.svg" className="img-fluid" alt="arrow" />
-                        </span>
-                    </button>
-                </div>
-            )}
-
-
-            {isOpen && (
-                <div className="gallery_modal" style={{ display: "flex" }}>
-                    <div className="gallery_wrap">
-                        <button className="gallery_close" onClick={closeModal}>
-                            ✕
+            {activeIndex !== null && galleryData[activeIndex] && (
+                <div
+                    className="gallery_lightbox"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Gallery image viewer"
+                    onClick={closePopup}
+                >
+                    <div className="gallery_lightbox_content" onClick={(event) => event.stopPropagation()}>
+                        <button
+                            className="gallery_lightbox_close"
+                            type="button"
+                            aria-label="Close image viewer"
+                            onClick={closePopup}
+                        >
+                            ×
                         </button>
 
-                        <Swiper
-                            modules={[Navigation]}
-                            loop={slides.length > 1}
-                            initialSlide={activeImageIndex}
-                            onSwiper={(swiper) => {
-                                swiperRef.current = swiper;
-                            }}
-                            onSlideChange={(swiper) => {
-                                setActiveImageIndex(swiper.realIndex);
-                            }}
-                            className="gallerySwiper"
-                        >
-                            {slides.map((image, index) => (
-                                <SwiperSlide key={`${image}-${index}`}>
-                                    <img
-                                        src={image}
-                                        alt={activeItem?.title || "Gallery image"}
-                                    />
-                                </SwiperSlide>
-                            ))}
-                        </Swiper>
+                        {galleryData.length > 1 && (
+                            <>
+                                <button
+                                    className="gallery_lightbox_previous"
+                                    type="button"
+                                    aria-label="Previous image"
+                                    onClick={showPrevious}
+                                >
+                                    ‹
+                                </button>
+                                <button
+                                    className="gallery_lightbox_next"
+                                    type="button"
+                                    aria-label="Next image"
+                                    onClick={showNext}
+                                >
+                                    ›
+                                </button>
+                            </>
+                        )}
 
-                        <div className="gallery_info">
-                            {activeItem?.date && (
-                                <div className="gallery_date">{formatDate(activeItem.date)}</div>
-                            )}
-                            {/* {activeItem?.title && (
-                                <div
-                                    className="gallery_title"
-                                    dangerouslySetInnerHTML={{ __html: activeItem.title }}
-                                />
-                            )} */}
-                            <div className="gallery_nav">
-                                <div
-                                    className="gallery_prev cursor-pointer"
-                                    onClick={() => swiperRef.current?.slidePrev()}
-                                >
-                                    <img src="/images/icons/left_arrow.svg" alt="prev" />
-                                </div>
-                                <div
-                                    className="gallery_next cursor-pointer"
-                                    onClick={() => swiperRef.current?.slideNext()}
-                                >
-                                    <img src="/images/icons/right_arrow.svg" alt="next" />
-                                </div>
-                            </div>
+                        <img
+                            className="gallery_lightbox_image"
+                            src={galleryData[activeIndex].image}
+                            alt="Gallery"
+                        />
+                        <div className="gallery_lightbox_counter">
+                            Image {activeIndex + 1} of {galleryData.length}
                         </div>
                     </div>
                 </div>
