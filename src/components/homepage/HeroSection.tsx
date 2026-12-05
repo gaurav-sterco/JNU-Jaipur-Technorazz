@@ -30,7 +30,7 @@ export default function HeroSection() {
                   Registration Form
                 </Link>
                 <a
-                  href="/pdf/technorazz01-01-09-2026-brochure.pdf"
+                  href="/images/pdf/technorazz01-01-09-2026-brochure.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="apply_now"
