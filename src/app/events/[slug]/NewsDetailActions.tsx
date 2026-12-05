@@ -38,13 +38,13 @@ export default function NewsDetailActions({ title }: { title?: string }) {
 
     return (
         <div className="icons">
-            <button
+            {/* <button
                 role="button"
                 className="icon print_btn"
                 onClick={handlePrint}
             >
                 <img src="/images/icons/print.svg" alt="print" />
-            </button>
+            </button> */}
 
             <div className=" share_wrapper">
                     <button
