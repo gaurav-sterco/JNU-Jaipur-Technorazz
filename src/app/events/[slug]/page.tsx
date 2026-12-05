@@ -5,7 +5,6 @@ import BackBtn from "@/components/common/BackBtn";
 import NewsDetailActions from "./NewsDetailActions";
 import NoData from "@/components/ui/NoData";
 import "@/components/header/InnerHead/innerHead.css";
-import Header from "@/components/header/Header";
 import MainWrapper from "@/components/MainWrapper";
 import '@/styles/inner.css'
 
@@ -40,7 +39,6 @@ export default async function NewsDetailPage({
   const cmsData = data?.newsAndEvent?.cms ?? [];
   const combinedHTML = Object.values(cmsData).join("") || "";
   const headData = data?.newsAndEvent?.detail ?? {};
-  const schoolSlug = resolvedSearchParams.school;
 
   return (
     <>

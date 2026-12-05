@@ -190,7 +190,7 @@ export default function ReactParser({ html, searchParams, data, params }: Conten
 
                 if (domNode.attribs.id === "programOffered") return <ProgramsOffered searchParams={searchParams ?? {}} />;
                 if (domNode.attribs.id === "contact_info") return <ContactInfo  />;
-                if (domNode.attribs.id === "sidebar_related_news") return <RelatedNews  />;
+                if (domNode.attribs.id === "sidebar_related_news") return <RelatedNews />;
                 if (domNode.attribs.id === "school_placements") return <SchoolPlacements  />;
                 if (domNode.attribs.id === "school_research") return <SchoolResearch  />;
                 if (domNode.attribs.id === "school_home_alumni") return <SchoolAlumni  />;

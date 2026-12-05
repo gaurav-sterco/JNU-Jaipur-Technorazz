@@ -21,7 +21,6 @@ export default async function HappeningPageLayout({ children }: { children: Reac
         <HappeningsWrapper
             filters={
                 <NewsFilter
-                    schools={schoolData?.data ?? []}
                     departments={departmentData?.data ?? []}
                 />
             }

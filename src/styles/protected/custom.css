@@ -91,6 +91,22 @@ abbr[title]{-webkit-text-decoration:underline dotted;text-decoration:underline d
     }
   }
 
+  .share_wrapper .social_buttons{
+    opacity: 0;
+    visibility: hidden;
+    transition: all .4s;
+    display: flex;
+    position: absolute;
+    top: 50%;
+    left: 7rem;
+    transform: translateY(-50%);
+  }
+
+  .share_wrapper .social_buttons.active {
+    opacity: 1;
+    visibility: visible;
+}
+
 
 
 

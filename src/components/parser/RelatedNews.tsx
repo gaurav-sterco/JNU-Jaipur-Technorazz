@@ -25,16 +25,16 @@ const formatDate = (date: string) => {
 };
 
 export default async function RelatedNews() {
-    const parentSlug = await getSlug(0);
     const slug = await getSlug();
 
-    const {data, error} = await apiFetch(`${parentSlug}/${slug}`)
+    const {data, error} = await apiFetch(`technorazz-news-events/${slug}`)
 
     if(error){
         throw new Error('Failed to fetch Related News Data')
     }
 
     const relatedNews = (data as ResponseDataInterface)?.relatedNews ?? [];
+    const baseUrl = BASE_URL ? `${BASE_URL.replace(/\/+$/, "")}/` : "/";
 
     return (
         <div className="related_news">
@@ -54,7 +54,9 @@ export default async function RelatedNews() {
                     <p dangerouslySetInnerHTML={{__html:item.name}} />
                     <Link
                         className="overlap_btn" 
-                        href={`${BASE_URL}${parentSlug}/${item.slug}`}>test</Link>
+                        href={`${baseUrl}events/${item.slug}`}
+                        aria-label={`Read ${item.name}`}
+                    />
                 </div>
             ))}
             

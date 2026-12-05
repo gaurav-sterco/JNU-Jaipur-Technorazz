@@ -76,7 +76,7 @@ export default function NewsDetailActions({ title }: { title?: string }) {
                         <img src="/images/icons/in.svg" alt="icon" />
                     </Link>
 
-                    <Link className="fbtn share email" href={shareLinks.email} target="_blank">
+                    <Link className="fbtn share email" href={shareLinks.email} target="_bl  ank">
                         <img src="/images/icons/email_icons.svg" alt="icon" />
                     </Link>
                 </div>
