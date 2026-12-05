@@ -10,10 +10,12 @@ interface GalleryResponse {
 }
 
 export default async function GallerySection() {
-  const { data, error } = await apiFetch("technorazz-gallery");
+  const { data, error } = await apiFetch("technorazz-gallery", {
+    revalidate: 120,
+  });
 
   if (error) {
-    throw new Error("Failed to load homepage gallery");
+    throw new Error(`Failed to load homepage gallery: ${error}`);
   }
 
   const galleryResponse = data as GalleryResponse | null;
@@ -30,6 +32,21 @@ export default async function GallerySection() {
             <blockquote data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
               JUST THE BEST
             </blockquote>
+          </div>
+          <div
+            className="alumni_header_right"
+            data-aos="fade-up"
+            data-aos-duration="1000"
+            data-aos-delay="200"
+          >
+            <div
+              className="alumni-prev swiper-button-prev technorazz-gallery-prev"
+              aria-label="Previous gallery images"
+            />
+            <div
+              className="alumni-next swiper-button-next technorazz-gallery-next"
+              aria-label="Next gallery images"
+            />
           </div>
         </div>
       </div>

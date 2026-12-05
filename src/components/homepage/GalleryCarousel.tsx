@@ -4,7 +4,9 @@ import Image from "next/image";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
 import "swiper/css";
+import "swiper/css/navigation";
 import { InitMaxContent } from "@/lib/cms/initMaxContent";
 
 declare global {
@@ -77,7 +79,12 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
       )}
       <div className="alumni_slider_section" ref={carouselRef}>
         <Swiper
+          modules={[Navigation]}
           className="alumni_swiper"
+          navigation={{
+            prevEl: ".technorazz-gallery-prev",
+            nextEl: ".technorazz-gallery-next",
+          }}
           spaceBetween={12}
           slidesPerView={1.2}
           breakpoints={{

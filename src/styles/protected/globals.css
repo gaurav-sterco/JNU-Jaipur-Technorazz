@@ -255,6 +255,10 @@ ul.social_media_link li a:hover { transform: rotate(360deg); }
     inset: 0;
     transform: translate(-101%);
 }
+
+.swiper-button-prev:after, .swiper-rtl .swiper-button-next:after {
+    content: 'prev';
+}
 @media (max-width: 991px) {
  [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
 .image, .image2 { opacity: 1; }
