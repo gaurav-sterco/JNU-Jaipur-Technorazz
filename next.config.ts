@@ -11,10 +11,12 @@ const cspHeader = `
     https://www.recaptcha.net
     https://www.googletagmanager.com
     https://www.google-analytics.com
-    https://cdn.jsdelivr.net;
+    https://cdn.jsdelivr.net
+    https://cdnjs.cloudflare.com;
   style-src 'self' 'unsafe-inline'
     https://fonts.googleapis.com
-    https://cdn.jsdelivr.net;
+    https://cdn.jsdelivr.net
+    https://cdnjs.cloudflare.com;
   img-src 'self' data: blob: https:;
   media-src 'self' https:;
   font-src 'self'

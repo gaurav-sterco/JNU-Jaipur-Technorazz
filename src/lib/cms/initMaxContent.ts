@@ -8,7 +8,7 @@ const BREAKPOINTS = [
     { min: 575, classes: ["sm", ""] },
   ] as const;
   
-  const ALL_SUFFIXES = ["xxl", "xl", "md", "sm", ""] as const;
+  const ALL_SUFFIXES = ["xxl", "xl", "lg", "md", "sm", ""] as const;
   
   function classFor(suffix: string) {
     return suffix ? `.max-content-${suffix}` : ".max-content";
@@ -17,13 +17,17 @@ const BREAKPOINTS = [
   export function InitMaxContent(root: HTMLElement): () => void {
     const container = root.querySelector<HTMLElement>(".container");
     if (!container) return () => {};
-  
-    function apply(el: HTMLElement | null, value: string) {
-      if (el) el.style.maxWidth = value;
+    const containerElement = container;
+
+    function apply(suffix: string, maxWidth: string, width: string) {
+      root.querySelectorAll<HTMLElement>(classFor(suffix)).forEach((el) => {
+        el.style.maxWidth = maxWidth;
+        el.style.width = width;
+      });
     }
-  
+
     function adjustMaxContent() {
-      const containerWidth = container!.getBoundingClientRect().width;
+      const containerWidth = containerElement.getBoundingClientRect().width;
       const rawWindowWidth = document.body.getBoundingClientRect().width;
       const windowWidth = Math.min(rawWindowWidth, 1920);
       const maxContentWidth =
@@ -32,15 +36,13 @@ const BREAKPOINTS = [
   
       const matched = BREAKPOINTS.find((bp) => windowWidth >= bp.min);
       const activeSuffixes = new Set(matched ? matched.classes : []);
-  
+
       ALL_SUFFIXES.forEach((suffix) => {
-        const el = root.querySelector<HTMLElement>(classFor(suffix));
         if (!matched) {
-          // below smallest breakpoint: only .max-content (no suffix) gets a value
-          apply(el, suffix === "" ? widthPx : "");
+          apply(suffix, "", suffix === "" ? widthPx : "");
           return;
         }
-        apply(el, activeSuffixes.has(suffix) ? widthPx : "");
+        apply(suffix, activeSuffixes.has(suffix) ? widthPx : "", "");
       });
     }
   
