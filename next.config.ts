@@ -25,6 +25,8 @@ const cspHeader = `
     data:;
   connect-src 'self'
     https://project-demo.in
+    https://cdnjs.cloudflare.com
+    https://cdn.jsdelivr.net
     https://www.google-analytics.com
     https://analytics.google.com
     https://stats.g.doubleclick.net
