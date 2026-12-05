@@ -42,11 +42,11 @@ export default function FooterData(){
             <div className="footer_logo">
               <figure><img src="/images/footer-logo.webp" className="img-fluid" alt="logo" /></figure>
               <ul className="social_media_link">
-                <li><a href="#"><img src="/images/icons/facebook.svg" className="img-fluid" alt="facebook" /></a></li>
-                <li><a href="#"><img src="/images/icons/twitter.svg" className="img-fluid" alt="twitter" /></a></li>
-                <li><a href="#"><img src="/images/icons/youtube.svg" className="img-fluid" alt="youtube" /></a></li>
-                <li><a href="#"><img src="/images/icons/instagram.svg" className="img-fluid" alt="instagram" /></a></li>
-                <li><a href="#"><img src="/images/icons/linkedin.svg" className="img-fluid" alt="linkedin" /></a></li>
+                <li><a href="https://www.facebook.com/jaipurnationaluniv" target="_blank"><img src="/images/icons/facebook.svg" className="img-fluid" alt="facebook" /></a></li>
+                <li><a href="https://x.com/jaipurjnu" target="_blank"><img src="/images/icons/twitter.svg" className="img-fluid" alt="twitter" /></a></li>
+                <li><a href="https://www.youtube.com/@jnujaipuruniversity" target="_blank"><img src="/images/icons/youtube.svg" className="img-fluid" alt="youtube" /></a></li>
+                <li><a href="https://www.instagram.com/jnujaipuruniversity/" target="_blank"><img src="/images/icons/instagram.svg" className="img-fluid" alt="instagram" /></a></li>
+                <li><a href="https://www.linkedin.com/school/jaipurnationaluniversity/" target="_blank"><img src="/images/icons/linkedin.svg" className="img-fluid" alt="linkedin" /></a></li>
               </ul>
             </div>
           </div>

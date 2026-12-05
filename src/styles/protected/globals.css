@@ -256,9 +256,16 @@ ul.social_media_link li a:hover { transform: rotate(360deg); }
     transform: translate(-101%);
 }
 
-.swiper-button-prev:after, .swiper-rtl .swiper-button-next:after {
-    content: 'prev';
+.swiper-navigation-icon {
+    color: red;
+    width: 11px!important;
+    height: 11px!important;
 }
+
+.alumni_header_right .alumni-prev:hover .swiper-navigation-icon, .alumni_header_right .alumni-next:hover .swiper-navigation-icon{
+    color:var(--color-white)
+}
+
 @media (max-width: 991px) {
  [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
 .image, .image2 { opacity: 1; }
