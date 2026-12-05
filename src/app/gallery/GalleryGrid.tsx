@@ -71,11 +71,11 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
 
     return (
         <>
-            <div className="gallery_listing">
+            <div className="gallery_grid">
                 {updatedData.map((item, index) => (
                     <div
                         key={item.id}
-                        className="gallery_box cursor-pointer"
+                        className="gallery_boxx cursor-pointer"
                         onClick={() => openModal(index)}
                     >
                         <Image
@@ -85,10 +85,10 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
                             height={600}
                             loading="lazy"
                         />
-                        <div className="gallery_overlay">
+                        {/* <div className="gallery_overlay">
                             {item?.date && <span>{formatDate(item.date)}</span>}
                             {item.title && <h4 dangerouslySetInnerHTML={{ __html: item.title }} />}
-                        </div>
+                        </div> */}
                     </div>
                 ))}
             </div>
@@ -138,12 +138,12 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
                             {activeItem?.date && (
                                 <div className="gallery_date">{formatDate(activeItem.date)}</div>
                             )}
-                            {activeItem?.title && (
+                            {/* {activeItem?.title && (
                                 <div
                                     className="gallery_title"
                                     dangerouslySetInnerHTML={{ __html: activeItem.title }}
                                 />
-                            )}
+                            )} */}
                             <div className="gallery_nav">
                                 <div
                                     className="gallery_prev cursor-pointer"
